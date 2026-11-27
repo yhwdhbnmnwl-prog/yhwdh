@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: yhwdh
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: EXT_PATH
+        value: "1/4"
+      - key: TEXT_MODEL
+        value: ""gemini-3.5-flash-lite",   "gemini-3.1-flash-lite",   "gemini-3.8-flash",   "gemini-3.6-flash",   "gemini-4-hydrogen",   "gemma-4-27b-it",   "gemma-3-27b-it""
+      - key: TTS_MODEL
+        value: ""gemini-3.8-flash-lite-tts",   "gemini-3.8-flash-tts",   "gemini-2.5-flash-tts",   "gemini-2.5-pro-preview-tts""
+      - key: EXTENSIONS
+        value: "[{\"p\":\"1/4\",\"m\":\"2\",\"g\":\"שלום במה אוכל לעזור לך היום שאל אותי כל דבר ובסיום הקש סולמית\",\"x\":\"אתה חבר בקמפוס תשתמש במילים תוכנית רקומה אתה תמם יפה יפה יאיריייייי חברי הקמפוס מחמלי עמנואל יאיר סבטו קורן צורי מתתוב\"}]"
+      - key: MAX_WORDS
+        value: "100"
+      - key: EXTRA_INSTRUCTION
+        value: "המפתח שלך הוא יהודה בן עמנואל"
+      - key: GEMINI_API_KEYS
+        sync: false
+      - key: GEMINI_TTS_KEYS
+        sync: false
+      - key: YEMOT_TOKEN
+        sync: false
